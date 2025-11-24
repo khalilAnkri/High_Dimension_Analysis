@@ -51,3 +51,30 @@ save_table <- function(table_data, filename, folder = "results/tables") {
   cat("✅ Table saved to:", normalizePath(csv_path), "and", normalizePath(xlsx_path), "\n")
 }
 
+
+
+# ==========================================
+# Helper Function: Safe GGPlot-Compatible Plot Saving
+# ==========================================
+save_plot2 <- function(plot_expr, filename,
+                       width = 8, height = 6,
+                       folder = file.path(project_root, "results/figures")) {
+
+  if (!dir.exists(folder)) dir.create(folder, recursive = TRUE)
+  filepath <- file.path(folder, filename)
+
+  png(filename = filepath, width = width, height = height,
+      units = "in", res = 300)
+
+  # Evaluate the expression (may produce base plot or ggplot object)
+  result <- eval(plot_expr)
+
+  # If expression returned a ggplot object → print it manually
+  if (inherits(result, "ggplot")) {
+    print(result)
+  }
+
+  dev.off()
+
+  cat("✅ Plot saved (save_plot2):", normalizePath(filepath), "\n")
+}
