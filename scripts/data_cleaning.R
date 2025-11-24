@@ -15,7 +15,7 @@
 # moments: skewness and kurtosis for distribution assessment
 
 required_pkgs <- c("tidyverse", "visdat", "naniar", "corrplot", "moments", 
-                   "knitr", "kableExtra", "openxlsx")
+                   "knitr", "openxlsx")
 
 for (pkg in required_pkgs) {
   if (!requireNamespace(pkg, quietly = TRUE)) install.packages(pkg)
@@ -25,59 +25,7 @@ for (pkg in required_pkgs) {
 # -----------------------------
 # Helper Functions
 # -----------------------------
-
-# ---- Plot Saving Helper ----
-save_plot <- function(plot_expr, filename,
-                      width = 7, height = 5,
-                      folder = "results/figures") {
-  # Ensure folder exists
-  if (!dir.exists(folder)) dir.create(folder, recursive = TRUE)
-  
-  # Define output path
-  filepath <- file.path(folder, filename)
-  
-  # Open a graphics window depending on OS
-  if (.Platform$OS.type == "windows") {
-    windows(width = width, height = height)
-  } else if (Sys.info()["sysname"] == "Darwin") {
-    quartz(width = width, height = height)
-  } else {
-    x11(width = width, height = height)
-  }
-  
-  # Save as PNG
-  png(filename = filepath, width = width, height = height, units = "in", res = 300)
-  eval(plot_expr)
-  dev.off()
-  
-  cat("✅ Plot saved to:", normalizePath(filepath), "\n")
-}
-
-# ---- Table Saving Helper ----
-save_table <- function(table_data, filename, folder = "results/tables") {
-  # Ensure folder exists
-  if (!dir.exists(folder)) dir.create(folder, recursive = TRUE)
-  
-  # Define output paths
-  csv_path  <- file.path(folder, paste0(filename, ".csv"))
-  html_path <- file.path(folder, paste0(filename, ".html"))
-  xlsx_path <- file.path(folder, paste0(filename, ".xlsx"))
-  
-  # Save as CSV
-  write.csv(table_data, csv_path, row.names = FALSE)
-  
-  # Save as Excel
-  openxlsx::write.xlsx(table_data, xlsx_path, overwrite = TRUE)
-  
-  # Save as HTML (nicely formatted)
-  kable(table_data, format = "html", table.attr = "class='table table-striped'") %>%
-    kable_styling(full_width = FALSE) %>%
-    save_kable(html_path)
-  
-  cat("✅ Table saved as:\n - CSV:", normalizePath(csv_path),
-      "\n - HTML:", normalizePath(html_path),
-      "\n - XLSX:", normalizePath(xlsx_path), "\n")
-}
+source("scripts/helpers.R")
 
 # -----------------------------
 # Load Raw Data
@@ -92,8 +40,9 @@ summary(data_raw)
 # 1. Missing Data Diagnostics
 # -----------------------------
 # Visualize missingness
-save_plot(expression(vis_miss(data_raw)), "missing_data_heatmap.png")
-save_plot(expression(gg_miss_upset(data_raw)), "missing_data_upset.png")
+save_plot(expression(print(vis_miss(data_raw))), "missing_data_heatmap.png")
+save_plot(expression(print(gg_miss_upset(data_raw))), "missing_data_upset.png")
+
 
 # Count missing values per column
 missing_counts <- colSums(is.na(data_raw))

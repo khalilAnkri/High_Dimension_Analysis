@@ -1,3 +1,11 @@
-.png
-.pdf
-.csv
+
+*.css
+*.ttf
+*.js
+*.map
+*.woff
+*.woff2
+*.eot
+*.svg
+
+*.html
