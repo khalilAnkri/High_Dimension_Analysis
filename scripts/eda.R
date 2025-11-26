@@ -155,6 +155,24 @@ save_plot(
 
 
 # -----------------------------
+# 4. Correlation of CrimeRate with Numeric Variables
+# -----------------------------
+
+# Select numeric predictors only (exclude CrimeRate)
+numeric_vars <- data_clean %>% select(where(is.numeric)) %>% select(-CrimeRate)
+
+# Compute correlation of each numeric variable with CrimeRate
+cor_crime <- sapply(numeric_vars, function(x) cor(x, data_clean$CrimeRate, use = "complete.obs"))
+
+# Save to CSV
+write.csv(
+  data.frame(Variable = names(cor_crime), Correlation = cor_crime),
+  file = "results/tables/eda_crimerate_correlation.csv",
+  row.names = FALSE
+)
+
+
+# -----------------------------
 # End of EDA
 # -----------------------------
 cat("✅ EDA complete. All plots and tables saved.\n")

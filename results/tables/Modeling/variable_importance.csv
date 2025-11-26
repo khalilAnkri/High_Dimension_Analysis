@@ -1,0 +1,14 @@
+"Variable","Importance"
+"(Intercept)",0.904154523579774
+"Households0Car_Perc",4.63119230578748
+"Unempl_Perc",2.91550322639129
+"BuildApart_Perc",2.78650631792492
+"ProvinceFlandreOccidentale",1.51591775331648
+"ProvinceHainaut",2.56563592391316
+"Households1Car_Perc",1.79311302077133
+"AccidentsPer100Km",2.53195659708668
+"VictimsPer100Km",2.11913237696751
+"BuildHouse_Perc",3.07285591382626
+"LowIncomeDecl_Perc",2.06788736379675
+"Density",2.61404177631739
+"RoadsKm",4.69558234489494

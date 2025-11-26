@@ -161,7 +161,7 @@ data_clean[names(numeric_vars)] <- numeric_vars
 # -----------------------------
 # 8. Literature Reference
 # -----------------------------
-# Example to include in your report:
+# 
 # Smith, J., et al. (2018). "Socioeconomic and demographic determinants of crime
 # in European municipalities." Journal of Urban Studies, 55(3), 456–472.
 
